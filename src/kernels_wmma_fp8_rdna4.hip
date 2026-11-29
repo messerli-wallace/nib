@@ -542,14 +542,14 @@ struct TileGemmMoeF8 {
 // Both use 8 warps (4 x 2, 256 threads), BN = 128, BK8 = 64 (LDS: 13,568 B at TM=64; 17,920 B at TM=128).
 constexpr int TM_SMALL = 64;
 constexpr int TM_LARGE = 128;
-constexpr int GU_OUT   = 64;                 // activation columns per gate_up tile
-constexpr int DN_BN    = 128;                // output columns per down tile
-constexpr int MOE_BK8  = 64;
+constexpr int GU_OUT   = 32;                 // activation columns per gate_up tile
+constexpr int DN_BN    = 64;                // output columns per down tile
+constexpr int MOE_BK8  = 128;
 constexpr int MOE_WM   = 4;
 constexpr int MOE_WN   = 2;
 constexpr int MOE_NT   = MOE_WM * MOE_WN * 32;
-constexpr int SU_GU    = 4;                  // gate_up: K = 2304 = 36 steps -> 9 super-steps
-constexpr int SU_DN    = 3;                  // down:    K = 1152 = 18 steps -> 6 super-steps
+constexpr int SU_GU    = 2;                  // gate_up: K = 2304 = 36 steps -> 9 super-steps
+constexpr int SU_DN    = 1;                  // down:    K = 1152 = 18 steps -> 6 super-steps
 static_assert((N_EMBD / MOE_BK8) % SU_GU == 0 && (N_FF_EXP / MOE_BK8) % SU_DN == 0, "no K tail");
 static_assert(N_FF_EXP % GU_OUT == 0 && N_EMBD % DN_BN == 0, "N tiling");
 
